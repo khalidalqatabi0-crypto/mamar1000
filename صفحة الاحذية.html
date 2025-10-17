@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أحذية رجالية 👟</title>
+  <style>
+    :root {
+      --main-color: #2c3e50;
+      --accent-color: #e74c3c;
+      --bg-color: #f0f3f4;
+      --text-color: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #5B5656;
+      margin: 0;
+      color: var(--text-color);
+    }
+
+    header {
+      background:#364547;
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.1rem;
+      margin-left: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      background: var(--accent-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: #c0392b;
+    }
+
+    .cart-count {
+      background: #fff;
+      color: var(--accent-color);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: bold;
+      min-width: 20px;
+      text-align: center;
+      margin-left: 6px;
+    }
+
+    main {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .old-price span {
+      text-decoration: line-through;
+      color: grey;
+      margin-left: 5px;
+      font-weight: normal;
+      font-size: 0.9rem;
+    }
+
+    .price {
+      color: var(--accent-color);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .quantity-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 0.5rem 0;
+    }
+
+    .quantity-group button {
+      width: 35px;
+      height: 35px;
+      font-size: 1.2rem;
+      border: none;
+      background: #d5d8dc;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 50px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 4px;
+      background: #fff;
+    }
+
+    .btn-add {
+      background: var(--main-color);
+      color: white;
+      padding: 0.7rem;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .btn-add:hover {
+      background: #1a252f;
+    }
+
+    .btn-delete {
+      background: var(--accent-color);
+      color: white;
+      padding: 0.7rem;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.3rem;
+      transition: background 0.3s;
+    }
+
+    .btn-delete:hover {
+      background: #c0392b;
+    }
+
+    .message {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-align: center;
+      min-height: 1.3em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">👟 متجر الأحذية</div>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="#">تواصل معنا</a>
+    <a href="#">المنتجات</a>
+    <a href="السلة الواو.html" class="cart-link">
+      🛍️ السلة
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </nav>
+</header>
+
+<main>
+  <!-- منتج 1 -->
+  <div class="card" data-name="حذاء رياضي" data-price="250" data-old-price="300">
+    <img src="images/٢٠٢٥١٠٠٩_١٥٢٠١٢.jpg" alt="حذاء رياضي" />
+    <div class="card-body">
+      <h3>حذاء رياضي مريح</h3>
+      <div class="old-price">السعر القديم: <span>300 ريال</span></div>
+      <div class="price">السعر الجديد: <span>250 ريال</span></div>
+      <div class="quantity-group">
+        <button onclick="changeQty(this, -1)">−</button>
+        <input type="number" value="1" min="1" readonly />
+        <button onclick="changeQty(this, 1)">+</button>
+      </div>
+      <button class="btn-add" onclick="addToCartShoes(this)">إضافة إلى السلة</button>
+      <button class="btn-delete" onclick="deleteQtyShoes(this)">🧹 تصفير الكمية</button>
+      <div class="message"></div>
+    </div>
+  </div>
+
+  <!-- منتج 2 -->
+  <div class="card" data-name="حذاء كلاسيك" data-price="320" data-old-price="380">
+    <img src="images/٢٠٢٥١٠٠٩_١٥٢٠٥٣.jpg" alt="حذاء كلاسيك" />
+    <div class="card-body">
+      <h3>حذاء كلاسيكي أنيق</h3>
+      <div class="old-price">السعر القديم: <span>380 ريال</span></div>
+      <div class="price">السعر الجديد: <span>320 ريال</span></div>
+      <div class="quantity-group">
+        <button onclick="changeQty(this, -1)">−</button>
+        <input type="number" value="1" min="1" readonly />
+        <button onclick="changeQty(this, 1)">+</button>
+      </div>
+      <button class="btn-add" onclick="addToCartShoes(this)">إضافة إلى السلة</button>
+      <button class="btn-delete" onclick="deleteQtyShoes(this)">🧹 تصفير الكمية</button>
+      <div class="message"></div>
+    </div>
+  </div>
+   <!--منتج 3 -->
+  <div class="card" data-name="حذاء كلاسيك" data-price="320" data-old-price="380">
+    <img src="images/٢٠٢٥١٠٠٩_١٥٢٠٣١.jpg" alt="حذاء كلاسيك" />
+    <div class="card-body">
+      <h3>صندل رجالي</h3>
+      <div class="old-price">السعر القديم: <span>380 ريال</span></div>
+      <div class="price">السعر الجديد: <span>320 ريال</span></div>
+      <div class="quantity-group">
+        <button onclick="changeQty(this, -1)">−</button>
+        <input type="number" value="1" min="1" readonly />
+        <button onclick="changeQty(this, 1)">+</button>
+      </div>
+      <button class="add-to-cart" onclick="addToCartShoes(this)">إضافة إلى السلة</button>
+      <button class="btn-delete" onclick="deleteQtyShoes(this)">🧹 تصفير الكمية</button>
+      <div class="message"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function changeQty(btn, change) {
+    const input = btn.parentElement.querySelector("input");
+    let current = parseInt(input.value);
+    current += change;
+    if (current < 1) current = 1;
+    input.value = current;
+  }
+
+  function addToCartShoes(button) {
+    const card = button.closest(".card");
+    const name = card.dataset.name;
+    const price = parseFloat(card.dataset.price);
+    const qty = parseInt(card.querySelector("input").value);
+
+    const cartShoes = JSON.parse(localStorage.getItem("cartShoes")) || [];
+
+    const totalPrice = price * qty;
+
+    // تحقق هل المنتج موجود بالسلة مسبقاً
+    const existing = cartShoes.find(item => item.name === name);
+    if (existing) {
+      existing.quantity += qty;
+      existing.totalPrice += totalPrice;
+    } else {
+      cartShoes.push({ name, price, quantity: qty, totalPrice });
+    }
+
+    localStorage.setItem("cartShoes", JSON.stringify(cartShoes));
+
+    const messageBox = card.querySelector(".message");
+    messageBox.style.color = "green";
+    messageBox.textContent = `✅ تمت إضافة ${qty} × ${name} بسعر إجمالي ${totalPrice} ريال`;
+
+    updateCartCount();
+  }
+
+  function deleteQtyShoes(button) {
+    const card = button.closest(".card");
+    const name = card.dataset.name;
+    const input = card.querySelector("input");
+    input.value = 1;
+
+    let cartShoes = JSON.parse(localStorage.getItem("cartShoes")) || [];
+    const item = cartShoes.find(p => p.name === name);
+    if (item) {
+      item.quantity = 0;
+      item.totalPrice = 0;
+    }
+
+    localStorage.setItem("cartShoes", JSON.stringify(cartShoes));
+
+    const messageBox = card.querySelector(".message");
+    messageBox.style.color = "red";
+    messageBox.textContent = `🧹 تم تصفير الكمية لـ ${name}`;
+
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const cartShoes = JSON.parse(localStorage.getItem("cartShoes")) || [];
+    const totalQty = cartShoes.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cartCount").textContent = totalQty;
+  }
+
+  // تحديث عدد السلة عند تحميل الصفحة
+  updateCartCount();
+</script>
+<script src="جافا السلة.js"></script>
+</body>
+</html>
